@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy</title>
+<meta name="description" content="These eleven Chrome extensions collect nothing, send nothing and store nothing outside your own browser.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f6f6; --surface: #fff; --ink: #141a1b; --muted: #596a6d;
+    --line: #d4dbdb; --accent: #0b6760;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1415; --surface: #171e1f; --ink: #e7eded; --muted: #93a6a8;
+            --line: #2a3435; --accent: #53cdbd; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 8px; }
+  h2 { font-size: 21px; margin: 38px 0 10px; letter-spacing: -.01em; }
+  h3 { font-size: 17px; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 20px; }
+  a { color: var(--accent); }
+  code { background: rgba(127,127,127,.16); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14.5px; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  .lede { color: var(--muted); font-size: 17px; }
+  .products { list-style: none; padding: 0; display: grid; gap: 1px; background: var(--line);
+              border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .products li { background: var(--surface); padding: 13px 16px; margin: 0; }
+  .products b { display: block; }
+  .products span { color: var(--muted); font-size: 14.5px; }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
+           color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy policy</h1>
+<p>Applies to all eleven extensions:</p>
+<p>Split PDF · Image To PDF · Compress PDF · Email Signature Builder · Print To PDF ·</p>
+<p>Merge Word Documents · Favicon Maker · Remove Watermark From Image · Flowchart Generator ·</p>
+<p>Color Blind Simulator · Tab Groups</p>
+<p>Last updated: 20 October 2026.</p>
+<h2>The short version</h2>
+<p>These extensions collect nothing and send nothing to us. There is no server behind any of them, no</p>
+<p>account, and no analytics. Everything they do happens inside your browser, on your own machine.</p>
+<p>Two of them can talk to a language model <strong>you</strong> run on your own computer, if you switch that on.</p>
+<p>Nothing in that arrangement reaches us either — the section below says exactly what travels where.</p>
+<h2>What is processed, and where</h2>
+<p>Each extension works on something you hand it: a PDF, a set of images, a Word document, a</p>
+<p>photograph, the colour under your cursor, the text you typed, or the tabs you have open. All of it</p>
+<p>is processed by JavaScript running in your own browser, and the result is handed straight back to</p>
+<p>you as a download, a clipboard copy, or something drawn on screen.</p>
+<p>Six of the eleven request <strong>no network permission of any kind</strong>. Of the remaining five, two may</p>
+<p>reach a model running on your own machine and three ask for an optional, per-site permission at</p>
+<p>the moment you use one particular feature; all of these cases are described below. You can confirm all of it</p>
+<p>yourself on each extension's page in the Chrome Web Store, under Permissions.</p>
+<h2>The two that can use a model you run yourself</h2>
+<p><strong>Flowchart Generator</strong> and <strong>Tab Groups</strong> can send their input to a language model for a better</p>
+<p>result. There are three ways they can do that, and you choose:</p>
+<table><thead><tr>
+<th>Backend</th>
+<th>Where the text goes</th>
+<th>Default</th>
+</tr></thead><tbody>
+<tr>
+<td>Built-in heuristic</td>
+<td>nowhere — plain pattern matching inside the extension</td>
+<td><strong>Tab Groups</strong></td>
+</tr>
+<tr>
+<td>Chrome's built-in AI</td>
+<td>to the model Chrome ships inside your browser; it does not leave your device</td>
+<td><strong>Flowchart Generator</strong></td>
+</tr>
+<tr>
+<td>A local model</td>
+<td>to the address you enter, which defaults to <code>http://localhost:1234/v1</code></td>
+<td>off</td>
+</tr>
+</tbody></table>
+<p>The manifest of each lists exactly two host entries, <code>http://localhost/*</code> and</p>
+<p><code>http://127.0.0.1/*</code> — both loopback, which is to say your own machine. Chrome will not let them</p>
+<p>reach any other address, and neither will accept one. If you point the setting at software you run</p>
+<p>yourself, such as LM Studio or Ollama, the text goes to that program on your computer and no</p>
+<p>further. We never see it, and there is no configuration in which these extensions send anything to</p>
+<p>us or to any third party.</p>
+<p>What is sent in that case: for Flowchart Generator, the text you asked it to turn into a diagram;</p>
+<p>for Tab Groups, the titles and addresses of the tabs it is sorting. Nothing else.</p>
+<h2>The three that ask for an optional permission</h2>
+<p><strong>Favicon Maker</strong> and <strong>Remove Watermark From Image</strong> add an entry to the right-click menu on</p>
+<p>images. When you use it, the extension asks Chrome for permission to read the image on that one</p>
+<p>site — at the moment you click, for that site only, and you can decline. It is used to fetch the</p>
+<p>picture into the workspace. It carries nothing outward.</p>
+<p>Both work entirely without that permission: save the image and open it with the file picker</p>
+<p>instead.</p>
+<p><strong>Print To PDF</strong> asks for one only when you save an article as Markdown *with its pictures* — as a</p>
+<p>.zip archive or into a folder you picked. It then asks Chrome for permission to download the</p>
+<p>pictures from the servers that host them (often not the site itself but a picture server it uses),</p>
+<p>for those servers only, and you can decline. The pictures are the ones the page already showed</p>
+<p>you; they are fetched without your cookies, and nothing is sent to those servers beyond the request</p>
+<p>for the picture. Declined, the note is saved all the same, with those pictures left as web links.</p>
+<p>Printing, saving as PDF and copying Markdown never ask for it.</p>
+<h2>What is stored</h2>
+<p>Nothing here leaves your computer, none of it is readable by us, and clearing your browser data</p>
+<p>removes all of it.</p>
+<table><thead><tr>
+<th>Extension</th>
+<th>What it keeps</th>
+<th>Where</th>
+</tr></thead><tbody>
+<tr>
+<td>All eleven</td>
+<td>a flag saying the welcome page has already been shown</td>
+<td>browser storage</td>
+</tr>
+<tr>
+<td>All eleven</td>
+<td>how many times the tool ran this period, for the free allowance</td>
+<td>browser storage</td>
+</tr>
+<tr>
+<td>All eleven</td>
+<td>how many times it finished a job, so the rating question is asked once and never again</td>
+<td>browser storage</td>
+</tr>
+<tr>
+<td>All eleven</td>
+<td>a note you type into the rating box, if you type one</td>
+<td>browser storage</td>
+</tr>
+<tr>
+<td>Email Signature Builder</td>
+<td>the details you typed, so they are there next time</td>
+<td>browser storage</td>
+</tr>
+<tr>
+<td>Merge Word Documents</td>
+<td>your choice of separator and output file name</td>
+<td>browser storage</td>
+</tr>
+<tr>
+<td>Color Blind Simulator</td>
+<td>the colours you saved to history, and your settings</td>
+<td>browser storage</td>
+</tr>
+<tr>
+<td>Print To PDF</td>
+<td>the article from the page you pressed the button on</td>
+<td>session storage, cleared when the browser closes</td>
+</tr>
+<tr>
+<td>Print To PDF</td>
+<td>which folder to save notes into, if you picked one — the browser's own reference to it, not its contents</td>
+<td>browser storage</td>
+</tr>
+<tr>
+<td>Remove Watermark From Image</td>
+<td>the image you sent in by right-click, until the editor picks it up</td>
+<td>session storage</td>
+</tr>
+<tr>
+<td>Flowchart Generator</td>
+<td>the text you selected, until the panel picks it up</td>
+<td>session storage</td>
+</tr>
+<tr>
+<td>Color Blind Simulator</td>
+<td>the last colour picked, until the popup reads it</td>
+<td>session storage</td>
+</tr>
+</tbody></table>
+<p><strong>One exception worth naming.</strong> Flowchart Generator and Tab Groups keep their settings — which</p>
+<p>backend to use, which model address — in <code>chrome.storage.sync</code>. That is Chrome's own feature: it</p>
+<p>copies those settings between the browsers you are signed into, through your Google account, the</p>
+<p>same way your bookmarks travel. It is a handful of preferences and no document content, it is</p>
+<p>governed by Google's privacy policy rather than this one, and it stops if you turn off Chrome sync.</p>
+<h2>The rating question</h2>
+<p>After a few successful uses, the extension asks once how it is going. The rating is kept on your</p>
+<p>machine so you are not asked twice; it is not sent anywhere. Four or five stars offers a button</p>
+<p>that opens the extension's review page in the Chrome Web Store — a tab opens only when you press</p>
+<p>that button, and what you write there is a public store review governed by Google's terms, not by</p>
+<p>this policy. Fewer stars opens a box for a note, and that note stays in your browser's storage</p>
+<p>until you clear it. There is nowhere for it to be sent.</p>
+<h2>What is not collected</h2>
+<ul>
+<li>No analytics, no usage statistics, no crash reporting, no telemetry</li>
+<li>No account, no sign-in, no e-mail address</li>
+<li>No advertising identifiers, no tracking of any kind</li>
+<li>No contents of the files, images, documents, pages or tabs you work on, which are never seen by</li>
+</ul>
+<p>  anyone but you</p>
+<h2>Third parties</h2>
+<p>None. These extensions load no remote code and talk to no external service. Every library they use</p>
+<p>— pdf-lib, pdf.js, JSZip, Readability, Mermaid, OpenCV.js and the rest — ships inside the</p>
+<p>extension and runs locally.</p>
+<h2>Children</h2>
+<p>These are document and image tools with no social features, no messaging and no accounts. They are</p>
+<p>not directed at children and collect no information from anyone, of any age.</p>
+<h2>Payment</h2>
+<p>Payment is not switched on in any of them, and nothing in any of them can take money.</p>
+<p>Some of them show a small screen, after the work is already done and the result already delivered,</p>
+<p>asking whether you would pay to lift a usage limit. It never blocks anything. If you press a plan,</p>
+<p>three things happen, and no others: the limit is lifted for free, a line is written into your own</p>
+<p>browser's storage saying you pressed it, and a page on our own website opens in a new tab telling</p>
+<p>you that you were not charged.</p>
+<p>That page is how we learn that someone was ready to pay, because the line written in your browser</p>
+<p>is not something we can read. The page address says which product and which plan — nothing else.</p>
+<p>Your files, your settings and your identity are not part of it, and the extension itself sends</p>
+<p>nothing: it opens a link, exactly as if you had clicked one.</p>
+<p>If payment is ever switched on, this policy will be updated before it is.</p>
+<h2>Changes</h2>
+<p>Any change will be published here with a new date at the top, and shipped alongside the extension</p>
+<p>update it describes.</p>
+<h2>Contact</h2>
+<p>Questions about this policy: use the support link on the extension's Chrome Web Store page.</p>
+<footer>
+  <p><a href="./">Home</a> · <a href="./privacy.html">Privacy policy</a></p>
+</footer>
+</main>
+</body>
+</html>
