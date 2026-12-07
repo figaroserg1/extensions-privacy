@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print To PDF — privacy policy</title>
+<meta name="description" content="Print To PDF works inside your browser and sends nothing about you anywhere.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f6f6; --surface: #fff; --ink: #141a1b; --muted: #596a6d;
+    --line: #d4dbdb; --accent: #0b6760;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1415; --surface: #171e1f; --ink: #e7eded; --muted: #93a6a8;
+            --line: #2a3435; --accent: #53cdbd; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 8px; }
+  h2 { font-size: 21px; margin: 38px 0 10px; letter-spacing: -.01em; }
+  h3 { font-size: 17px; margin: 26px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 20px; }
+  a { color: var(--accent); }
+  code { background: rgba(127,127,127,.16); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14.5px; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  .lede { color: var(--muted); font-size: 17px; }
+  .products { list-style: none; padding: 0; display: grid; gap: 1px; background: var(--line);
+              border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .products li { background: var(--surface); padding: 13px 16px; margin: 0; }
+  .products b { display: block; }
+  .products span { color: var(--muted); font-size: 14.5px; }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
+           color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Print To PDF — privacy policy</h1>
+<p>Last updated: 7 December 2026.</p>
+<h2>The short version</h2>
+<p>Print To PDF turns the web page you are reading into a clean sheet you can save as a PDF. All of</p>
+<p>that happens inside your own browser. There is no server behind it, no account and no analytics,</p>
+<p>and nothing about you or the pages you save is sent to us — there is nowhere for it to be sent.</p>
+<h2>What it reads, and when</h2>
+<p>Only the page in the tab where you pressed its toolbar button or chose it from the right-click</p>
+<p>menu, and only at that moment. It does not ask for access to all websites and does not read your</p>
+<p>browsing history. It cannot see any other tab.</p>
+<p>The article taken from that page is kept in the browser's session storage while the preview is open</p>
+<p>and is cleared when the browser closes.</p>
+<h2>What leaves your browser</h2>
+<p>Nothing of yours. In detail:</p>
+<ul>
+<li><strong>Pictures on the sheet</strong> are loaded by your browser from the site that published them, exactly</li>
+</ul>
+<p>  as the page itself loaded them. The preview sends no referrer, so that site does not learn the</p>
+<p>  address of the preview.</p>
+<ul>
+<li><strong>Saving Markdown with its pictures</strong> (as a .zip archive or into a folder you picked) is the one</li>
+</ul>
+<p>  feature that asks for a permission. At that moment the extension asks Chrome for access to the</p>
+<p>  servers that host that article's pictures — those servers only — and you can decline. With it,</p>
+<p>  it downloads those pictures, the ones the page already showed you, so the note opens with them</p>
+<p>  offline. The requests carry no cookies and no page content. Declined, the note is saved anyway,</p>
+<p>  with those pictures left as web links. Printing, saving as PDF and copying Markdown never ask for</p>
+<p>  it.</p>
+<ul>
+<li><strong>Copy as Markdown</strong> writes to your clipboard only when you press it.</li>
+</ul>
+<p>You can see the permissions yourself on the extension's page in the Chrome Web Store, under</p>
+<p>Permissions: at install it asks for none that reach the network.</p>
+<h2>What is stored on your computer</h2>
+<p>None of this is sent anywhere or readable by us, and clearing your browser data removes all of it.</p>
+<table><thead><tr>
+<th>What</th>
+<th>Where</th>
+</tr></thead><tbody>
+<tr>
+<td>the article from the page you pressed the button on</td>
+<td>session storage, cleared when the browser closes</td>
+</tr>
+<tr>
+<td>your settings: pictures on or off, links as footnotes, text size, which of author, date and link show under the title</td>
+<td>browser storage</td>
+</tr>
+<tr>
+<td>which folder to save notes into, if you picked one — the browser's own reference to it, not its contents</td>
+<td>browser storage</td>
+</tr>
+<tr>
+<td>a flag saying the welcome page has already been shown</td>
+<td>browser storage</td>
+</tr>
+<tr>
+<td>how many times it finished a job, so the rating question is asked once and never again</td>
+<td>browser storage</td>
+</tr>
+<tr>
+<td>a note you type into the rating box, if you type one</td>
+<td>browser storage</td>
+</tr>
+</tbody></table>
+<h2>The rating question</h2>
+<p>After a few successful uses the extension asks once how it is going. Four or five stars offers a</p>
+<p>button that opens its review page in the Chrome Web Store — a tab opens only when you press it, and</p>
+<p>what you write there is a public review governed by Google's terms. Fewer stars opens a box for a</p>
+<p>note, and that note stays in your browser's storage. There is nowhere for it to be sent.</p>
+<h2>What is not collected</h2>
+<ul>
+<li>No analytics, no usage statistics, no crash reporting, no telemetry</li>
+<li>No account, no sign-in, no e-mail address</li>
+<li>No advertising identifiers, no tracking of any kind</li>
+<li>No contents of the pages you save</li>
+</ul>
+<h2>Third parties</h2>
+<p>None. The extension loads no remote code and talks to no service of ours or anyone else's. The</p>
+<p>libraries it uses ship inside it and run locally; they are listed with their licences in the</p>
+<p>THIRD-PARTY-NOTICES file inside the extension.</p>
+<h2>Payment</h2>
+<p>Print To PDF costs nothing and cannot take money. If a paid plan is ever offered, this policy and</p>
+<p>the store listing will say so before it appears.</p>
+<h2>Children</h2>
+<p>Print To PDF has no social features, no messaging and no accounts. It is not directed at children</p>
+<p>and collects no information from anyone, of any age.</p>
+<h2>Changes</h2>
+<p>Any change is published here with a new date at the top, alongside the extension update it</p>
+<p>describes.</p>
+<h2>Contact</h2>
+<p>Questions about this policy: use the support link on Print To PDF's page in the Chrome Web Store.</p>
+<footer>
+  <p><a href="../">Home</a> · Print To PDF privacy policy</p>
+</footer>
+</main>
+</body>
+</html>
