@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Print To PDF — privacy policy</title>
-<meta name="description" content="Print To PDF works inside your browser and sends nothing about you anywhere.">
+<meta name="description" content="What Print To PDF collects, what it sends, and to whom.">
 <style>
   :root {
     color-scheme: light dark;
@@ -45,23 +45,85 @@
 <body>
 <main>
 <h1>Print To PDF — privacy policy</h1>
-<p>Last updated: 8 December 2026.</p>
+<p>Last updated: 9 December 2026.</p>
 <h2>The short version</h2>
-<p>Print To PDF turns the web page you are reading into a clean sheet you can save as a PDF. All of that happens inside your own browser. There is no server behind it, no account and no analytics, and nothing about you or the pages you save is sent to us by the extension. The one way anything reaches us is a feedback form you choose to fill in and send yourself — see &quot;Writing to us&quot; below.</p>
+<p>Print To PDF turns the web page you are reading into a clean sheet you can save as a PDF. The clean-up happens inside your browser: the text and pictures of the pages you save are not sent to us. To learn which features are used and to fix what breaks, the extension sends anonymous usage events — which button was pressed, not what was on the page. There is no account and no sign-in.</p>
 <h2>What it reads, and when</h2>
 <p>Only the page in the tab where you pressed its toolbar button or chose it from the right-click menu, and only at that moment. It does not ask for access to all websites and does not read your browsing history. It cannot see any other tab.</p>
-<p>The article taken from that page is kept in the browser's session storage while the preview is open and is cleared when the browser closes.</p>
+<p>The article taken from that page is kept in the browser's session storage while the preview is open and is cleared when the browser closes. It is never sent to us.</p>
+<h2>Usage analytics</h2>
+<p>The extension sends short usage events to Google Analytics and/or Amplitude, the services we use to count how the product is used. An event is the name of an action and a few numbers about it:</p>
+<table><thead><tr>
+<th>Event</th>
+<th>Sent when</th>
+<th>What it carries</th>
+</tr></thead><tbody>
+<tr>
+<td>install, update</td>
+<td>the extension is installed or updated</td>
+<td>the previous version, on update</td>
+</tr>
+<tr>
+<td>toolbar_click, menu_click</td>
+<td>you press the toolbar button or the menu item</td>
+<td>—</td>
+</tr>
+<tr>
+<td>app_open</td>
+<td>the preview opens</td>
+<td>whether a sheet, the guide or a problem is shown; how many blocks and pictures the sheet has</td>
+</tr>
+<tr>
+<td>page_problem</td>
+<td>a page could not be cleaned up</td>
+<td>the kind of problem</td>
+</tr>
+<tr>
+<td>block_removed</td>
+<td>you remove the first block from a page</td>
+<td>—</td>
+</tr>
+<tr>
+<td>save_pdf, first_save</td>
+<td>the print dialog closes</td>
+<td>how many blocks you removed, whether pictures and footnotes were on, the text size</td>
+</tr>
+<tr>
+<td>print_original</td>
+<td>you print the page as the site shows it</td>
+<td>where you pressed it</td>
+</tr>
+<tr>
+<td>md_copy, md_save, md_zip, md_folder</td>
+<td>you use a Markdown option</td>
+<td>—</td>
+</tr>
+<tr>
+<td>feedback_open</td>
+<td>you press &quot;Idea or problem?&quot;</td>
+<td>whether a sheet was open</td>
+</tr>
+<tr>
+<td>review_shown, review_star, review_store, review_form, review_later, review_never</td>
+<td>the rating question</td>
+<td>the number of stars you chose</td>
+</tr>
+<tr>
+<td>error</td>
+<td>something in the extension fails</td>
+<td>a short error message</td>
+</tr>
+</tbody></table>
+<p>With every event go: a random identifier created when the extension is first used (it is not linked to your name, e-mail or Google account), a session number, the extension version and your browser's language. Page addresses, page titles and page contents are never part of an event. The services receive your IP address as part of any internet request; Google Analytics does not log or store it.</p>
 <h2>What leaves your browser</h2>
-<p>Nothing of yours. In detail:</p>
 <ul>
-<li><strong>Pictures on the sheet</strong> are loaded by your browser from the site that published them, exactly as the page itself loaded them. The preview sends no referrer, so that site does not learn the address of the preview.</li>
-<li><strong>Saving Markdown with its pictures</strong> (as a .zip archive or into a folder you picked) is the one feature that asks for a permission. At that moment the extension asks Chrome for access to the servers that host that article's pictures — those servers only — and you can decline. With it, it downloads those pictures, the ones the page already showed you, so the note opens with them offline. The requests carry no cookies and no page content. Declined, the note is saved anyway, with those pictures left as web links. Printing, saving as PDF and copying Markdown never ask for it.</li>
+<li><strong>Usage events</strong>, as above.</li>
+<li><strong>Pictures on the sheet</strong> are loaded by your browser from the site that published them, exactly as the page itself loaded them. The preview sends no referrer.</li>
+<li><strong>Saving Markdown with its pictures</strong> (as a .zip archive or into a folder you picked) is the one feature that asks for a permission: access to the servers that host that article's pictures, and only those. With it, the extension downloads those pictures so the note opens with them offline. Declined, the note is saved anyway, with those pictures left as web links.</li>
 <li><strong>Copy as Markdown</strong> writes to your clipboard only when you press it.</li>
-<li><strong>Writing to us</strong> is described in its own section below. The extension never sends it by itself.</li>
+<li><strong>Forms you choose to send</strong>, described below.</li>
 </ul>
-<p>You can see the permissions yourself on the extension's page in the Chrome Web Store, under Permissions: at install it asks for none that reach the network.</p>
 <h2>What is stored on your computer</h2>
-<p>None of this is sent anywhere or readable by us, and clearing your browser data removes all of it.</p>
 <table><thead><tr>
 <th>What</th>
 <th>Where</th>
@@ -71,19 +133,19 @@
 <td>session storage, cleared when the browser closes</td>
 </tr>
 <tr>
-<td>your settings: pictures on or off, links as footnotes, text size, which of author, date and link show under the title</td>
+<td>your settings: pictures, footnotes, text size, which details show under the title</td>
 <td>browser storage</td>
 </tr>
 <tr>
-<td>which folder to save notes into, if you picked one — the browser's own reference to it, not its contents</td>
+<td>which folder to save notes into, if you picked one</td>
 <td>browser storage</td>
 </tr>
 <tr>
-<td>a flag saying the welcome page has already been shown</td>
+<td>the random analytics identifier and session number</td>
 <td>browser storage</td>
 </tr>
 <tr>
-<td>how many times it finished a job, so the rating question is asked once and never again</td>
+<td>how many times it finished a job, so the rating question is asked at the 5th and 10th time only</td>
 <td>browser storage</td>
 </tr>
 <tr>
@@ -91,49 +153,30 @@
 <td>browser storage</td>
 </tr>
 </tbody></table>
+<p>Clearing your browser data, or removing the extension, removes all of it.</p>
 <h2>Writing to us</h2>
-<p>There are four ways to reach the developer, and all of them work the same way: the extension opens our Google Form in a new tab, with some answers already filled in. Nothing is sent until you press Submit on that form, and you can change or delete anything in it first.</p>
-<table><thead><tr>
-<th>Where</th>
-<th>What is filled in for you</th>
-</tr></thead><tbody>
-<tr>
-<td>&quot;Idea or problem?&quot; at the top of the preview</td>
-<td>the extension and Chrome version</td>
-</tr>
-<tr>
-<td>&quot;Page came out wrong?&quot; at the top of the preview</td>
-<td>the address of that page, and the versions</td>
-</tr>
-<tr>
-<td>&quot;Send to the developer&quot; after a rating of one to three stars</td>
-<td>the stars, the note you typed, and the versions</td>
-</tr>
-<tr>
-<td>the page Chrome opens after you remove the extension</td>
-<td>&quot;I uninstalled it&quot;, and the versions</td>
-</tr>
-</tbody></table>
-<p>The form asks for an e-mail address only if you want a reply, and never requires one. It is a Google service, so what you submit is stored by Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a> and read only by the developer. We use it to fix problems and decide what to build next, and never share or sell it.</p>
-<h2>The rating question</h2>
-<p>After a few successful uses the extension asks once how it is going. Four or five stars offers a button that opens its review page in the Chrome Web Store — a tab opens only when you press it, and what you write there is a public review governed by Google's terms. Fewer stars opens a box for a note: &quot;Send to the developer&quot; opens the feedback form above with the note filled in, and a link to rate in the store is still offered. A copy of the note is also kept in your browser's storage.</p>
-<h2>What is not collected</h2>
 <ul>
-<li>No analytics, no usage statistics, no crash reporting, no telemetry</li>
-<li>No account, no sign-in, no e-mail address</li>
-<li>No advertising identifiers, no tracking of any kind</li>
-<li>No contents of the pages you save</li>
+<li><strong>&quot;Idea or problem?&quot;</strong> at the top of the preview, and <strong>&quot;Send to the developer&quot;</strong> after a rating of one to three stars, open <a href="https://docs.google.com/forms/d/e/1FAIpQLScT2V9ZIkyBPfL9Iy53cVTC90EomhXRqeq6_beSXrVPVmOT3w/viewform">our feedback form</a> in a new tab. Its &quot;Details&quot; line is filled in for you: the extension and Chrome versions, and, when a page was open in the preview, that page's address. Your note from the rating box goes into &quot;What happened?&quot;.</li>
+<li><strong>When you remove the extension</strong>, Chrome opens <a href="https://docs.google.com/forms/d/e/1FAIpQLSd0jKl1McCYYed7mUvLKYit5ZJI7o0I8TMABbkaHLunYTmIAQ/viewform">a one-question form</a> asking why, with the version filled in.</li>
 </ul>
+<p>These are Google Forms. The filled-in parts travel in the form's web address, so Google receives them when the form opens; your answers are stored when you press Submit. You can change or delete anything before you do. E-mail is asked only if you want a reply. Google stores responses under <a href="https://policies.google.com/privacy">Google's privacy policy</a>; only the developer reads them.</p>
+<h2>The rating question</h2>
+<p>After the 5th and the 10th successful save the extension asks how it is going. Four or five stars offers a button to the Chrome Web Store review page. One to three stars opens a box for a note and the feedback form above, and still offers the store page.</p>
 <h2>Third parties</h2>
-<p>The extension loads no remote code and talks to no service of ours or anyone else's by itself. The only third party is Google Forms, and only when you open our feedback form and submit it. The libraries it uses ship inside it and run locally; they are listed with their licences in the THIRD-PARTY-NOTICES file inside the extension.</p>
+<ul>
+<li><strong>Google Analytics</strong> and <strong>Amplitude</strong> — usage events, as above.</li>
+<li><strong>Google Forms</strong> — only when you open one of our forms.</li>
+<li><strong>Chrome Web Store</strong> — when you choose to rate the extension there.</li>
+</ul>
+<p>The libraries the extension uses ship inside it; they are listed in the THIRD-PARTY-NOTICES file. No data is sold, and none is used for advertising.</p>
 <h2>Payment</h2>
-<p>Print To PDF costs nothing and cannot take money. If a paid plan is ever offered, this policy and the store listing will say so before it appears.</p>
+<p>Print To PDF costs nothing today. If a paid plan is offered later, this policy and the store listing will say so before it appears.</p>
 <h2>Children</h2>
-<p>Print To PDF has no social features, no messaging and no accounts. It is not directed at children and collects no information from anyone, of any age.</p>
+<p>Print To PDF is not directed at children and has no social features, messaging or accounts.</p>
 <h2>Changes</h2>
 <p>Any change is published here with a new date at the top, alongside the extension update it describes.</p>
 <h2>Contact</h2>
-<p>Questions about this policy: use the &quot;Idea or problem?&quot; button in the extension, which opens <a href="https://docs.google.com/forms/d/e/1FAIpQLScT2V9ZIkyBPfL9Iy53cVTC90EomhXRqeq6_beSXrVPVmOT3w/viewform">our feedback form</a>, or the support link on Print To PDF's page in the Chrome Web Store.</p>
+<p>Use the &quot;Idea or problem?&quot; button in the extension, which opens <a href="https://docs.google.com/forms/d/e/1FAIpQLScT2V9ZIkyBPfL9Iy53cVTC90EomhXRqeq6_beSXrVPVmOT3w/viewform">our feedback form</a>, or the support link on Print To PDF's page in the Chrome Web Store.</p>
 <footer>
   <p><a href="../">Home</a> · Print To PDF privacy policy</p>
 </footer>
