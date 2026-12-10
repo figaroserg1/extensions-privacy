@@ -16,16 +16,23 @@ const pick = (want) => {
 const lang = pick(params.get('lang') || navigator.language);
 const s = { ...STRINGS.en, ...STRINGS[lang] };
 const rtl = ['ar', 'he', 'fa'].includes(lang);
-const extId = /^[a-p]{32}$/.test(params.get('ext') || '') ? params.get('ext') : null;
+// The extension's id comes from the welcome page's address. Opened some other way, the page tries
+// the ids it knows: the store's, once published, and the owner's two unpacked copies.
+const KNOWN_IDS = ['dmkijljmmaobabehgagedpgfhjldemfi', 'bhbdliabcbbonadadpkjmfmkcefefcpa'];
+const given = /^[a-p]{32}$/.test(params.get('ext') || '') ? params.get('ext') : null;
+let extId = given;
 // The address goes back to plain: it is what the sheet shows under the title once printed.
 try { if (location.search) history.replaceState(null, '', location.pathname + location.hash); } catch { /* stays */ }
 
 // Distances from the window's outer edge, in px, to the middle of each button (Chrome 2024+).
 const PUZZLE = 98;
 const PINNED = 132;
+const SWEEP = 420;          // as far left as the hand walks when looking for the icon
 
 const PUZZLE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"/></svg>';
-const ICON = '<img src="icon32.png" alt="">';
+const ICON = '<span class="ptp-icon"><img src="icon32.png" alt=""></span>';
+// Drawn with the blue "!" the extension has just put on its own icon up in the toolbar.
+const ICON_MARKED = '<span class="ptp-icon"><img src="icon32.png" alt=""><i>!</i></span>';
 // A hand with the finger up. The emoji is drawn by the system, so nothing is fetched from elsewhere.
 const HAND = '<span class="ptp-emoji">👆</span>';
 
@@ -47,7 +54,7 @@ root.querySelector('.ptp-close').addEventListener('click', () => root.remove());
 
 let pinned = null;          // true, false, or null when the extension cannot be asked
 function text() {
-  const fill = (t) => t.replace('{icon}', ICON).replace('{puzzle}', `<span class="ptp-puzzle">${PUZZLE_SVG}</span>`);
+  const fill = (t) => t.replace('{icon}', pinned ? ICON_MARKED : ICON).replace('{puzzle}', `<span class="ptp-puzzle">${PUZZLE_SVG}</span>`);
   if (pinned === true) return fill(s.clickIcon);
   if (pinned === false) return fill(s.clickPuzzle);
   return fill(s.clickEither);
@@ -58,21 +65,34 @@ function place() {
   // still spans the whole window, so the page's own right edge is that much short of it.
   const extra = Math.max(0, outerWidth - innerWidth);
   const panel = extra > 40 ? extra : 0;
+  // The puzzle sits at a fairly steady distance from the edge; the pinned icons start left of it
+  // and run on further left, and a wide "Relaunch to update" button shifts them all. So for the
+  // icon the hand walks slowly along that stretch instead of claiming one spot.
   const from = pinned === false ? PUZZLE : PINNED;
-  let x = innerWidth + panel - from;
-  if (rtl) x = from;                                   // the toolbar is mirrored right to left
-  x = Math.max(36, Math.min(innerWidth - 28, x));
+  const far = pinned === false ? PUZZLE : SWEEP;
+  const at = (d) => Math.max(36, Math.min(innerWidth - 28, rtl ? d : innerWidth + panel - d));
+  const x = at(from);
   root.style.setProperty('--x', `${x}px`);
+  root.style.setProperty('--sweep', `${at(far) - x}px`);
+  root.classList.toggle('ptp-sweep', far !== from);
   root.classList.toggle('ptp-near-left', x < 300);
   main.innerHTML = text();
 }
 
-async function ask() {
-  if (!extId || !globalThis.chrome?.runtime?.sendMessage) return;
+const send = (id) => new Promise((resolve) => {
   try {
-    const answer = await new Promise((resolve) => {
-      chrome.runtime.sendMessage(extId, { ask: 'pinned' }, (r) => { void chrome.runtime.lastError; resolve(r); });
-    });
+    chrome.runtime.sendMessage(id, { ask: 'pinned', mark: true }, (r) => { void chrome.runtime.lastError; resolve(r); });
+  } catch { resolve(undefined); }
+});
+
+async function ask() {
+  if (!globalThis.chrome?.runtime?.sendMessage) return;
+  try {
+    let answer;
+    if (extId) answer = await send(extId);
+    else {
+      for (const id of KNOWN_IDS) { answer = await send(id); if (answer) { extId = id; break; } }
+    }
     const now = typeof answer?.pinned === 'boolean' ? answer.pinned : null;
     if (now !== pinned) { pinned = now; place(); }
   } catch { /* not installed here, or an older version: both places are named */ }
