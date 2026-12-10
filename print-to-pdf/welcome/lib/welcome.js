@@ -482,7 +482,8 @@ function instructionSvg({ product, iconUrl, accent, labels }) {
   <!-- puzzle button, step 1 -->
   <g transform="translate(360 42)">
     <rect x="-4" y="-4" width="24" height="24" rx="7" class="w-target"/>
-    <path d="M6 1.5h4a1.6 1.6 0 0 1 0 3.2h-.4v2.1h2.1v-.4a1.6 1.6 0 1 1 3.2 0v4a1.6 1.6 0 0 1-3.2 0v-.4h-2.1v2.6H6.3a1.6 1.6 0 0 1 0-3.2h.4V9.9H4.6v.4a1.6 1.6 0 1 1-3.2 0v-4a1.6 1.6 0 0 1 3.2 0v.4h2.1V4.7h-.4A1.6 1.6 0 0 1 6 1.5Z"
+    <!-- Chrome's own "Extensions" puzzle piece (Material Icons "extension", Apache 2.0), 16 px -->
+    <path transform="scale(0.6667)" d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"
           class="w-puzzle"/>
   </g>
   <g class="w-badge" transform="translate(348 34)">
@@ -533,7 +534,8 @@ export function renderWelcome({ product, iconUrl, accent, cta, strings = {}, doc
   root.style.setProperty('--welcome-accent', accent);
   root.innerHTML = `
     <main class="welcome">
-      <img class="welcome-icon" src="${iconUrl}" alt="" width="64" height="64">
+      <!-- No big icon over the heading: the course (lesson 180) asks for nothing above the pin
+           instruction that pushes it down; the icon is in the picture, next to its pin. -->
       <h1>${fill(s.installed)}</h1>
       <p class="welcome-thanks">${s.thanks}</p>
       <p class="welcome-lead">${fill(s.pinLead)}</p>
