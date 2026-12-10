@@ -548,7 +548,7 @@ export function renderWelcome({ product, iconUrl, accent, cta, strings = {}, doc
         })}
       </figure>
       ${cta.url
-        ? `<a class="welcome-cta" href="${cta.url}">${cta.label[lang] || cta.label.en}</a>`
+        ? `<a class="welcome-cta" href="${ctaHref(cta.url)}">${cta.label[lang] || cta.label.en}</a>`
         : `<button type="button" class="welcome-cta">${cta.label[lang] || cta.label.en}</button>`}
       <p class="welcome-ready">${s.ready}</p>
     </main>`;
@@ -563,6 +563,22 @@ export function renderWelcome({ product, iconUrl, accent, cta, strings = {}, doc
 
   recordInstall(product).catch(() => {});
   return root;
+}
+
+/**
+ * A link to our own next page (the sample article) carries on the language and the extension's id
+ * from this page's address, so the sample speaks the same language and can ask the extension
+ * whether its icon is pinned. Links elsewhere are left as they are.
+ */
+function ctaHref(url) {
+  if (/^[a-z]+:/i.test(url)) return url;
+  try {
+    const here = new URLSearchParams(globalThis.location?.search || '');
+    const pass = new URLSearchParams();
+    for (const k of ['lang', 'ext']) if (here.get(k)) pass.set(k, here.get(k));
+    const q = pass.toString();
+    return q ? `${url}${url.includes('?') ? '&' : '?'}${q}` : url;
+  } catch { return url; }
 }
 
 /** Closes the welcome tab. Extension pages may do this; a plain window.close() often may not. */
@@ -597,4 +613,4 @@ async function recordInstall(product) {
   return entry;
 }
 
-export const _internals = { instructionSvg, STRINGS, detectLang };
+export const _internals = { instructionSvg, STRINGS, detectLang, ctaHref };
