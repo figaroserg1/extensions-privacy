@@ -45,9 +45,9 @@
 <body>
 <main>
 <h1>Print To PDF — privacy policy</h1>
-<p>Last updated: 23 December 2026.</p>
+<p>Last updated: 24 December 2026.</p>
 <h2>The short version</h2>
-<p>Print To PDF turns the web page you are reading into a clean sheet you can save as a PDF. The clean-up happens inside your browser: the text and pictures of the pages you save are not sent to us. Usage analytics are disabled in the current configuration (the service keys are empty). The extension contains optional event reporting, described below, for actions rather than article content. There is no account and no sign-in.</p>
+<p>Print To PDF turns the web page you are reading into a clean sheet you can save as a PDF. The clean-up happens inside your browser: the text and pictures of the pages you save are not sent to us or to any artificial intelligence service. Usage analytics are disabled in the current configuration (the service keys are empty). The extension contains optional event reporting, described below, for actions rather than article content. There is no account and no sign-in.</p>
 <h2>What it reads, and when</h2>
 <p>Only the page in the tab where you pressed its toolbar button or chose it from the right-click menu, and only at that moment. It does not ask for access to all websites and does not read your browsing history. It does not scan other tabs. When you request an export containing images, it can ask for additional access to the specific servers hosting those images, as described below.</p>
 <p>Our own sample page — the one the welcome page links to, on figaroserg1.github.io — may ask the extension a single question: is its icon pinned to the toolbar? The answer is yes or no, so the page can point at the icon or at the puzzle piece. No other site can ask, and nothing else is answered.</p>
@@ -136,6 +136,8 @@
 <ul>
 <li><strong>Usage events</strong>, only if analytics is enabled, as above.</li>
 <li><strong>Pictures on the sheet</strong> are loaded by your browser from the site that published them, exactly as the page itself loaded them. The preview sends no referrer.</li>
+<li><strong>As on site</strong> also loads the page's own style sheets and fonts, and a map or a video set into the page, from the sites that host them, the way the page itself did.</li>
+<li><strong>The welcome page.</strong> After installation Chrome opens our page on figaroserg1.github.io (GitHub Pages). Its address carries your browser's language, the extension's version and its public identifier, and nothing about you or the pages you read.</li>
 <li><strong>Direct PDF, Word and Markdown exports with pictures</strong> may request optional access to the servers hosting the pictures used in that export. These are HTTP/HTTPS origin permissions, not access to every site at installation. Chrome displays the requested origins. A grant may remain available for later exports until you revoke it in Chrome’s extension settings. Images are downloaded from those servers into the local export; they are not sent to us. Before a direct PDF request the preview explains that Chrome will ask for permission. If you decline, it explains the change to Chrome’s print window, where you can choose Save as PDF. Other direct-export failures also fall back with a message. For Word and Markdown, unavailable pictures remain web links rather than embedded files, with a notice.</li>
 <li><strong>Copy as text or Markdown</strong> writes to your clipboard only when you press it. Word, Markdown and clipboard exports use the Simplified view, even when you are looking at As on site. A notice identifies that source and offers to show it.</li>
 <li><strong>Forms you choose to send</strong>, described below.</li>
