@@ -45,16 +45,16 @@
 <body>
 <main>
 <h1>Print To PDF — privacy policy</h1>
-<p>Last updated: 9 December 2026.</p>
+<p>Last updated: 23 December 2026.</p>
 <h2>The short version</h2>
-<p>Print To PDF turns the web page you are reading into a clean sheet you can save as a PDF. The clean-up happens inside your browser: the text and pictures of the pages you save are not sent to us. To learn which features are used and to fix what breaks, the extension sends anonymous usage events — which button was pressed, not what was on the page. There is no account and no sign-in.</p>
+<p>Print To PDF turns the web page you are reading into a clean sheet you can save as a PDF. The clean-up happens inside your browser: the text and pictures of the pages you save are not sent to us. Usage analytics are disabled in the current configuration (the service keys are empty). The extension contains optional event reporting, described below, for actions rather than article content. There is no account and no sign-in.</p>
 <h2>What it reads, and when</h2>
-<p>Only the page in the tab where you pressed its toolbar button or chose it from the right-click menu, and only at that moment. It does not ask for access to all websites and does not read your browsing history. It cannot see any other tab.</p>
+<p>Only the page in the tab where you pressed its toolbar button or chose it from the right-click menu, and only at that moment. It does not ask for access to all websites and does not read your browsing history. It does not scan other tabs. When you request an export containing images, it can ask for additional access to the specific servers hosting those images, as described below.</p>
 <p>Our own sample page — the one the welcome page links to, on figaroserg1.github.io — may ask the extension a single question: is its icon pinned to the toolbar? The answer is yes or no, so the page can point at the icon or at the puzzle piece. No other site can ask, and nothing else is answered.</p>
 <p>Where the article holds a part the page draws from another site — a chart, a live code example, a map, a post — the text of which cannot be read, it takes a picture of that part of the visible tab, right after your click, and puts it on your sheet. The page scrolls to each such part for a moment while this happens. The pictures stay on your computer like the rest of the article.</p>
 <p>The article taken from that page is kept in the browser's session storage while the preview is open and is cleared when the browser closes. It is never sent to us.</p>
 <h2>Usage analytics</h2>
-<p>The extension sends short usage events to Google Analytics and/or Amplitude, the services we use to count how the product is used. An event is the name of an action and a few numbers about it:</p>
+<p>Reporting is currently disabled: no Google Analytics or Amplitude requests are sent while the shipped service keys are empty. If enabled in a later configuration, the reporting code can send short action events to Google Analytics and/or Amplitude. An event contains an action name and limited parameters. The event categories include:</p>
 <table><thead><tr>
 <th>Event</th>
 <th>Sent when</th>
@@ -83,12 +83,22 @@
 <tr>
 <td>block_removed</td>
 <td>you remove the first block from a page</td>
-<td>—</td>
+<td>first_in_page</td>
 </tr>
 <tr>
-<td>save_pdf, first_save</td>
-<td>the print dialog closes</td>
-<td>how many blocks you removed, whether pictures and footnotes were on, the text size</td>
+<td>pdf_saved, first_save</td>
+<td>a PDF file has been generated and handed to the browser for download</td>
+<td>removed-block count, image and footnote options, text size, direct-export flag</td>
+</tr>
+<tr>
+<td>print_dialog_closed</td>
+<td>Chrome’s print dialog closes</td>
+<td>the active view; this is not confirmation that you saved or printed</td>
+</tr>
+<tr>
+<td>save_pdf_fallback</td>
+<td>direct PDF generation switches to Chrome’s print window</td>
+<td>a technical reason category, such as denied image access</td>
 </tr>
 <tr>
 <td>print_original</td>
@@ -96,9 +106,14 @@
 <td>where you pressed it</td>
 </tr>
 <tr>
-<td>md_copy, md_save, md_zip, md_folder</td>
-<td>you use a Markdown option</td>
-<td>—</td>
+<td>md_copy, text_copy, md_save, md_zip, md_folder, docx_save</td>
+<td>you copy text or export Markdown or Word</td>
+<td>export options, such as whether images are included</td>
+</tr>
+<tr>
+<td>view_mode, selection_removed, area_removed, area_kept, highlight, edit_text</td>
+<td>you change view or edit content</td>
+<td>view name, action counts or option values, not the article text</td>
 </tr>
 <tr>
 <td>feedback_open</td>
@@ -116,13 +131,13 @@
 <td>a short error message</td>
 </tr>
 </tbody></table>
-<p>With every event go: a random identifier created when the extension is first used (it is not linked to your name, e-mail or Google account), a session number, the extension version and your browser's language. Page addresses, page titles and page contents are never part of an event. The services receive your IP address as part of any internet request; Google Analytics does not log or store it.</p>
+<p>When reporting is enabled, each event includes: a random identifier created when the extension is first used (it is not linked to your name, e-mail or Google account), a session number, the extension version and your browser's language. Ordinary action events do not include the article text, title or page address. Error reporting uses short diagnostic messages. An enabled analytics service also receives the network request, including its source IP address, under that service’s own privacy terms.</p>
 <h2>What leaves your browser</h2>
 <ul>
-<li><strong>Usage events</strong>, as above.</li>
+<li><strong>Usage events</strong>, only if analytics is enabled, as above.</li>
 <li><strong>Pictures on the sheet</strong> are loaded by your browser from the site that published them, exactly as the page itself loaded them. The preview sends no referrer.</li>
-<li><strong>Saving Markdown with its pictures</strong> (as a .zip archive or into a folder you picked) is the one feature that asks for a permission: access to the servers that host that article's pictures, and only those. With it, the extension downloads those pictures so the note opens with them offline. Declined, the note is saved anyway, with those pictures left as web links.</li>
-<li><strong>Copy as Markdown</strong> writes to your clipboard only when you press it.</li>
+<li><strong>Direct PDF, Word and Markdown exports with pictures</strong> may request optional access to the servers hosting the pictures used in that export. These are HTTP/HTTPS origin permissions, not access to every site at installation. Chrome displays the requested origins. A grant may remain available for later exports until you revoke it in Chrome’s extension settings. Images are downloaded from those servers into the local export; they are not sent to us. Before a direct PDF request the preview explains that Chrome will ask for permission. If you decline, it explains the change to Chrome’s print window, where you can choose Save as PDF. Other direct-export failures also fall back with a message. For Word and Markdown, unavailable pictures remain web links rather than embedded files, with a notice.</li>
+<li><strong>Copy as text or Markdown</strong> writes to your clipboard only when you press it. Word, Markdown and clipboard exports use the Simplified view, even when you are looking at As on site. A notice identifies that source and offers to show it.</li>
 <li><strong>Forms you choose to send</strong>, described below.</li>
 </ul>
 <h2>What is stored on your computer</h2>
@@ -139,8 +154,8 @@
 <td>the extension's own browser database; only the latest article is kept</td>
 </tr>
 <tr>
-<td>your settings: pictures, footnotes, text size, which details show under the title</td>
-<td>browser storage</td>
+<td>your settings: pictures, footnotes, paper and orientation, text size, separate site-view scale, title details; view choice per site</td>
+<td>browser storage (settings may use Chrome Sync when available)</td>
 </tr>
 <tr>
 <td>which folder to save notes into, if you picked one</td>
@@ -159,24 +174,26 @@
 <td>browser storage</td>
 </tr>
 </tbody></table>
-<p>Clearing your browser data, or removing the extension, removes all of it.</p>
+<p>Local extension data can be removed through Chrome’s storage controls or by uninstalling the extension. Settings synced through Chrome are also subject to your Chrome Sync settings. Files you downloaded or wrote to a chosen folder remain there until you delete them yourself.</p>
 <h2>Writing to us</h2>
 <ul>
-<li><strong>&quot;Idea or problem?&quot;</strong> at the top of the preview, and <strong>&quot;Send to the developer&quot;</strong> after a rating of one to three stars, open <a href="https://docs.google.com/forms/d/e/1FAIpQLScT2V9ZIkyBPfL9Iy53cVTC90EomhXRqeq6_beSXrVPVmOT3w/viewform">our feedback form</a> in a new tab. Its &quot;Details&quot; line is filled in for you: the extension and Chrome versions, and, when a page was open in the preview, that page's address. Your note from the rating box goes into &quot;What happened?&quot;.</li>
+<li><strong>&quot;Idea or problem?&quot;</strong> at the top of the preview, and <strong>&quot;Send to the developer&quot;</strong> after a rating of one to three stars, open <a href="https://docs.google.com/forms/d/e/1FAIpQLScT2V9ZIkyBPfL9Iy53cVTC90EomhXRqeq6_beSXrVPVmOT3w/viewform">our feedback form</a> in a new tab. Its &quot;Details&quot; line is filled in for you: the extension and Chrome versions and how you opened the form. The preview includes the page address only if you agree. It removes login credentials, query parameters and fragments first. Your note from the rating box goes into &quot;What happened?&quot;.</li>
 <li><strong>When you remove the extension</strong>, Chrome opens <a href="https://docs.google.com/forms/d/e/1FAIpQLSd0jKl1McCYYed7mUvLKYit5ZJI7o0I8TMABbkaHLunYTmIAQ/viewform">a one-question form</a> asking why, with the version filled in.</li>
 </ul>
 <p>These are Google Forms. The filled-in parts travel in the form's web address, so Google receives them when the form opens; your answers are stored when you press Submit. You can change or delete anything before you do. E-mail is asked only if you want a reply. Google stores responses under <a href="https://policies.google.com/privacy">Google's privacy policy</a>; only the developer reads them.</p>
 <h2>The rating question</h2>
-<p>After the 5th and the 10th successful save the extension asks how it is going. Four or five stars offers a button to the Chrome Web Store review page. One to three stars opens a box for a note and the feedback form above, and still offers the store page.</p>
+<p>After the 5th and the 10th confirmed direct PDF generation the extension can ask how it is going. Closing Chrome’s print dialog does not count toward this question or the plan-interest counter. The browser does not tell the extension whether you chose Save, Print or Cancel there. Four or five stars offers a button to the Chrome Web Store review page. One to three stars opens a box for a note and the feedback form above, and still offers the store page.</p>
 <h2>Third parties</h2>
 <ul>
-<li><strong>Google Analytics</strong> and <strong>Amplitude</strong> — usage events, as above.</li>
+<li><strong>Google Analytics</strong> and <strong>Amplitude</strong> — optional usage events; disabled in the current configuration.</li>
 <li><strong>Google Forms</strong> — only when you open one of our forms.</li>
 <li><strong>Chrome Web Store</strong> — when you choose to rate the extension there.</li>
 </ul>
 <p>The libraries the extension uses ship inside it; they are listed in the THIRD-PARTY-NOTICES file. No data is sold, and none is used for advertising.</p>
+<h2>Limited Use</h2>
+<p>The use of information received by Print To PDF adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
 <h2>Payment</h2>
-<p>Print To PDF costs nothing today. If a paid plan is offered later, this policy and the store listing will say so before it appears.</p>
+<p>Print To PDF costs nothing today. The plan-interest prompt is disabled in the current configuration. Its inactive code can count confirmed PDF generation and, when enabled, offer plans after delivering the result. The stub does not process payments; selecting a plan would open our project site with the product and plan, not the article. This policy and the listing must be updated before that prompt or actual billing is enabled.</p>
 <h2>Children</h2>
 <p>Print To PDF is not directed at children and has no social features, messaging or accounts.</p>
 <h2>Changes</h2>
