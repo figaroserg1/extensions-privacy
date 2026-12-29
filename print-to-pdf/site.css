@@ -48,3 +48,6 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; width: auto;
 footer { border-top: 1px solid var(--line); padding-block: 24px 44px; color: var(--muted); font-size: 14.5px; }
 @media (max-width: 860px) { .hero { grid-template-columns: 1fr; gap: 30px; } section { padding: 34px 0; } .top, main, footer { padding-inline: 18px; } }
 @media print { .top nav, .act, .end { display: none; } }
+.shot figcaption{padding:10px 16px 12px;text-align:left}
+.text table:has(td.n) td:first-child,.text table:has(td.n) th:first-child{width:60%}
+.text table:has(td.n){min-width:0}

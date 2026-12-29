@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web page looks wrong when saved as PDF? Fixes for Chrome, and a test on 102 pages</title>
+<meta name="description" content="Pale headings, cut-off text, a cookie notice on every sheet: what to change in Chrome's print window, and what we found when we printed 102 live pages two ways.">
+<link rel="canonical" href="https://figaroserg1.github.io/extensions-privacy/print-to-pdf/chrome-print-compared.html">
+<link rel="icon" href="icon32.png">
+<meta property="og:title" content="Web page looks wrong when saved as PDF? Fixes for Chrome, and a test on 102 pages">
+<meta property="og:description" content="What to change in Chrome's print window first, and where that stops helping.">
+<meta property="og:image" content="https://figaroserg1.github.io/extensions-privacy/print-to-pdf/img/nasa-compared.jpg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="site.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="icon128.png" width="30" height="30" alt="">Print To PDF</a>
+  <nav><a href="./">The extension</a><a href="#fixes">Fixes in Chrome</a><a href="#numbers">The test</a><a href="#method">Method</a></nav>
+</header>
+
+<main>
+<article class="text">
+<h1>A web page looks wrong when you save it as PDF: what to change in Chrome first</h1>
+<p class="by">30 December 2026. Written by the maker of Print To PDF, a free Chrome extension that is one of the two things compared below.</p>
+
+<p class="lede">Chrome prints a page the way the site prepared it for paper. Many sites never did, so you get pale headings, text cut off at the edge and a cookie notice on every sheet. Some of that you can fix in Chrome’s print window in a few seconds. The menus and adverts you can’t: something has to take them out before printing.</p>
+
+<h2 id="fixes">Fixes in Chrome’s own print window</h2>
+<p>Press Ctrl+P (Cmd+P on a Mac) and choose “Save as PDF” as the destination. Most of these switches are under “More settings”.</p>
+<div class="scroll"><table>
+  <thead><tr><th>What you see</th><th>What to change</th></tr></thead>
+  <tbody>
+    <tr><td>Headings are pale or missing, white text has vanished</td><td>Tick “Background graphics”. White text needs its dark background to be readable, and Chrome leaves backgrounds out by default.</td></tr>
+    <tr><td>The right side is cut off</td><td>Set “Scale” to Custom and lower it to 70–80, or switch “Layout” to Landscape.</td></tr>
+    <tr><td>Empty boxes where pictures should be</td><td>Close the print window, scroll to the end of the page, wait for the pictures and print again. Many sites load a picture only when you reach it.</td></tr>
+    <tr><td>A cookie notice covers every sheet</td><td>Answer the notice before you print. A box fixed to the screen is repeated on each sheet.</td></tr>
+    <tr><td>You need three paragraphs, not nine sheets</td><td>Select the text on the page first, then print and tick “Selection only”. Or type the sheets you want in “Pages”, for example 1-3.</td></tr>
+    <tr><td>The address and the date stand along the edges</td><td>Untick “Headers and footers”.</td></tr>
+  </tbody>
+</table></div>
+<p>Look for the site’s own print button too. Recipe and news sites often have one, and it opens a version made for paper.</p>
+
+<h2 id="numbers">What a print of 102 pages showed</h2>
+<p>We build an extension for the pages where those switches are not enough, so we wanted to know how often that happens. We took 120 addresses: news, recipes, documentation, Wikipedia in several languages, blogs and forums. Each one was printed twice, by Chrome with its default settings and by Print To PDF with no manual clean-up. 18 gave us an error, a robot check or nothing to print, which left 102.</p>
+<p>Two AI models, one from OpenAI and one from Google, then looked at each pair. They were told what a reader needs from a printout and saw only “A” and “B”, in random order.</p>
+<div class="scroll"><table>
+  <thead><tr><th>Which printout serves the reader better</th><th class="n">Pages</th></tr></thead>
+  <tbody>
+    <tr><td>Both models chose the extension</td><td class="n">85</td></tr>
+    <tr><td>Both chose Chrome</td><td class="n">4</td></tr>
+    <tr><td>They disagreed, or saw no difference</td><td class="n">13</td></tr>
+  </tbody>
+</table></div>
+<div class="scroll"><table>
+  <thead><tr><th>Paper</th><th class="n">Chrome</th><th class="n">Print To PDF</th></tr></thead>
+  <tbody>
+    <tr><td>A4 sheets for all 102 pages</td><td class="n">1,743</td><td class="n">770</td></tr>
+    <tr><td>Sheets for a typical page (median)</td><td class="n">12</td><td class="n">4</td></tr>
+  </tbody>
+</table></div>
+<figure class="shot"><img src="img/nasa-compared.jpg" width="1400" height="1035" loading="lazy" alt="Two rows of sheets of the same NASA page. Top: Chrome’s print, pale headings and large empty areas, 14 sheets. Bottom: Print To PDF, text and pictures, 5 sheets"><figcaption>NASA’s page about the Webb telescope, the first four sheets. Top: Chrome, 14 sheets in all. Bottom: Print To PDF, 5 sheets.</figcaption></figure>
+<p>Three more from the list:</p>
+<ul class="plain">
+<li><a href="https://minimalistbaker.com/cranberry-bliss-bites/">A recipe on Minimalist Baker</a>: 33 sheets from Chrome, 8 from the extension.</li>
+<li><a href="https://meta.discourse.org/t/introducing-the-unified-new-view-for-the-topic-list/404728">A forum announcement on Discourse Meta</a>: 16 and 2.</li>
+<li>A news story on El País: 15 and 2. Chrome’s first four sheets each carried the same cookie notice instead of the story. The extension’s copy had the text but lost the photographs.</li>
+</ul>
+<p>The extension used fewer sheets on 92 pages, the same number on 3 and more on 7. Wikipedia’s long article on the Fourier transform took 41 sheets against Chrome’s 34.</p>
+
+<h2>Where Chrome did better</h2>
+<p>Both models preferred Chrome’s print on four pages:</p>
+<ul class="plain">
+<li><b>A CNN story</b> about who runs Cuba. Its main graphic, with portraits and roles, became a bare link in our copy.</li>
+<li><b>A magazine demo page</b> made with the JNews theme for WordPress. Our copy kept the captions and lost the photographs.</li>
+<li><b>MDN’s guide to CSS grid.</b> Chrome printed the results of the live examples. We printed links to them.</li>
+<li><b>The Arabic Wikipedia article on printing.</b> Chrome’s text was larger, and we dropped one illustration.</li>
+</ul>
+<p>On documentation the two were often close. Chrome kept the colours in code samples, which the Simplified view does not.</p>
+
+<h2>What the test found wrong with our extension</h2>
+<ul class="plain">
+<li><b>Five news pages did not open at first.</b> On Al Jazeera, El País, Variety, Deadline and Boing Boing the extension waited for a frame inside the page that never finished loading. We fixed that and printed the five again; the table shows the second attempt.</li>
+<li><b>The wrong article.</b> Britannica puts several entries on one page. We were asked for “Printing press” and printed “Censorship”. This is the worst mistake in the test. One of the two models still preferred our copy, so it did not count as a loss in the table.</li>
+<li><b>Lost pictures.</b> Besides the pages above, the lead photograph was missing on Al Jazeera, and two illustrations on the Hebrew Wikipedia.</li>
+<li><b>Lost names.</b> On several blogs the author’s name did not reach the sheet.</li>
+</ul>
+<p>So look through the preview before you save. “Show removed” brings back what was taken out by mistake. If the wrong article was picked, “Print the original page” opens Chrome’s own Print.</p>
+
+<h2 id="method">How we compared, and what to doubt</h2>
+<ul class="plain">
+<li><b>We made one of the two things compared, and we chose the pages.</b> We had used many of these sites before to find and fix faults, so the extension knows this kind of page better than a random one.</li>
+<li><b>The pages.</b> 120 addresses: news, recipes, documentation, Wikipedia in several languages, blogs, forums, and demo pages of WordPress themes. We left out 18: robot checks, error pages, a consent wall and lists where no story could be opened.</li>
+<li><b>The printing.</b> On 30 December 2026, in Chromium run by a script, not signed in anywhere, on A4. Each page was scrolled to the end first, so that its pictures could load. Chrome’s side had margins of 1 cm and no background graphics. Ours was the Simplified view with nothing removed or restored by hand.</li>
+<li><b>Cookie notices were not answered.</b> You would probably close one before printing, and Chrome’s result would then be better on those pages.</li>
+<li><b>Second attempts.</b> Eleven pages were printed twice: the five above, and six that had not loaded in time.</li>
+<li><b>The judges.</b> GPT-6 Sol and Gemini 4 Neon. They saw up to four first sheets of each PDF and the total number of sheets, so a fault on sheet five went unnoticed. They were asked to treat lost content as the worst fault. A model’s opinion is not a reader’s: we did not ask people.</li>
+</ul>
+
+<h2>Which one to use</h2>
+<p><b>Chrome’s Print</b> is enough for Wikipedia, for documentation and for any site with a good print version. It is also the right choice when the PDF has to show the page exactly as it was, adverts included.</p>
+<p><b>Print To PDF</b> is for the rest: a news story, a recipe, a long blog post, an invoice in a busy account page. It shows the cleaned sheets first, and you can click away anything it left or bring back anything it took. It is free and needs no account.</p>
+<p class="act"><span class="soon">Coming soon to the Chrome Web Store</span></p>
+<p>If a page prints badly in both, <a href="https://docs.google.com/forms/d/e/1FAIpQLScT2V9ZIkyBPfL9Iy53cVTC90EomhXRqeq6_beSXrVPVmOT3w/viewform">send us its address</a>. We test on such pages.</p>
+</article>
+</main>
+
+<footer><p>Print To PDF is made by an independent developer. Chrome is a trademark of Google LLC. This extension is not made or endorsed by Google.</p>
+<p><a href="./">Print To PDF</a> · <a href="privacy.html">Privacy policy</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLScT2V9ZIkyBPfL9Iy53cVTC90EomhXRqeq6_beSXrVPVmOT3w/viewform">Write to us</a></p></footer>
+</body>
+</html>
